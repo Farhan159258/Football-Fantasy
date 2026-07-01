@@ -76,6 +76,7 @@ export default function TransferMarketPage() {
       playerId: player.id,
       playerName: player.name,
       type: "BUY",
+      price: player.price,
     });
     toast.success(`Signed ${player.name} for £${player.price.toFixed(1)}m.`);
   };
@@ -91,6 +92,7 @@ export default function TransferMarketPage() {
       playerId: player.id,
       playerName: player.name,
       type: "SELL",
+      price: player.price,
     });
     toast.success(`Sold ${player.name} for £${player.price.toFixed(1)}m.`);
   };
