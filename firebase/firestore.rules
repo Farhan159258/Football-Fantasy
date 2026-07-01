@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Players collection is a shared read-only catalog (seeded via script).
+    // Writes are disallowed from the client; manage via Admin SDK / console.
+    match /players/{playerId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Each user document is only readable/writable by its owner.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Team documents are keyed by the owner's uid.
+    match /teams/{teamId} {
+      allow read: if true; // enables public "team sharing" links
+      allow write: if request.auth != null && request.auth.uid == teamId;
+    }
+
+    // Transactions can be created by their owner and read back by them.
+    match /transactions/{transactionId} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow update, delete: if false;
+    }
+  }
+}
