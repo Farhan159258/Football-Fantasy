@@ -4,8 +4,7 @@ A production-style fantasy soccer team builder: draft players from a 100-player 
 
 Built to demonstrate a full-stack TypeScript app with authentication, real-time sync, drag-and-drop UX, and a component-driven design system.
 
-**Live demo:** _add your Vercel URL here after deploying_
-
+Live demo:(https://football-fantasy-koujou-ai.vercel.app)
 ---
 
 ## ✨ Features
