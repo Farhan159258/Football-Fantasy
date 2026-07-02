@@ -18,7 +18,7 @@ export function validateSquad(team: Team, playerMap: Map<string, Player>): Valid
   }
 
   if (team.budget < 0) {
-    errors.push(`Squad value exceeds your budget by £${Math.abs(team.budget).toFixed(1)}m.`);
+    errors.push(`Squad value exceeds your budget by €${Math.abs(team.budget).toFixed(1)}m.`);
   }
 
   const clubCounts = new Map<string, number>();

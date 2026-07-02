@@ -95,12 +95,12 @@ export function PlayerFilters({
         <div>
           <label className="mb-1 flex justify-between text-xs font-medium text-ink-muted">
             <span>Max price</span>
-            <span className="font-mono text-ink">£{filters.maxPrice}m</span>
+            <span className="font-mono text-ink">€{filters.maxPrice}m</span>
           </label>
           <input
             type="range"
             min={0}
-            max={200}
+            max={220}
             step={5}
             value={filters.maxPrice}
             onChange={(e) => onMaxPriceChange(Number(e.target.value))}

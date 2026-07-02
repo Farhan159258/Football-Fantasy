@@ -47,7 +47,7 @@ export function SquadValuePieChart({ data }: { data: { name: string; value: numb
             <Cell key={i} fill={COLORS[i % COLORS.length]} stroke="none" />
           ))}
         </Pie>
-        <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => [`£${v.toFixed(1)}m`, "Value"]} />
+        <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => [`€${v.toFixed(1)}m`, "Value"]} />
         <Legend wrapperStyle={{ fontSize: 12, color: "#9BA8A5" }} />
       </PieChart>
     </ResponsiveContainer>

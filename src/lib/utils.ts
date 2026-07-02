@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatCurrency(value: number): string {
-  return `£${value.toFixed(1)}m`;
+  return `€${value.toFixed(1)}m`;
 }
 
 export function formatNumber(value: number): string {

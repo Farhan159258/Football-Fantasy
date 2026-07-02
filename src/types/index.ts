@@ -81,6 +81,6 @@ export interface PlayerFilters {
 // Squad rule constants, referenced by lib/squadRules.ts
 export const MAX_SQUAD_SIZE = 15;
 export const MAX_PER_CLUB = 3;
-export const STARTING_BUDGET = 105.0; // millions
+export const STARTING_BUDGET = 700.0; // millions (€)
 export const STARTING_XI_SIZE = 11;
 export const BENCH_SIZE = 4;

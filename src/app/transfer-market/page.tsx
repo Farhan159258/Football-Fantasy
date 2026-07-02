@@ -13,6 +13,7 @@ import { usePlayers, useFilteredPlayers } from "@/hooks/usePlayers";
 import { useAuth } from "@/hooks/useAuth";
 import { playerService } from "@/services/playerService";
 import { teamService } from "@/services/teamService";
+import { persistCurrentTeam } from "@/store/persistTeam";
 import {
   setSearch,
   commitSearchToHistory,
@@ -51,7 +52,7 @@ export default function TransferMarketPage() {
     [team]
   );
 
-  const handleBuy = (player: Player) => {
+  const handleBuy = async (player: Player) => {
     if (!team || !user) return;
 
     if (isSquadFull(team.squad)) {
@@ -78,10 +79,16 @@ export default function TransferMarketPage() {
       type: "BUY",
       price: player.price,
     });
-    toast.success(`Signed ${player.name} for £${player.price.toFixed(1)}m.`);
+
+    const saved = await persistCurrentTeam();
+    if (saved) {
+      toast.success(`Signed ${player.name} for €${player.price.toFixed(1)}m.`);
+    } else {
+      toast.error(`Signed ${player.name}, but couldn't save — check your connection and try again.`);
+    }
   };
 
-  const handleSell = (player: Player) => {
+  const handleSell = async (player: Player) => {
     if (!team || !user) return;
     dispatch(removePlayerFromSquadByPlayerId(player.id));
     dispatch(adjustBudget(player.price));
@@ -94,7 +101,13 @@ export default function TransferMarketPage() {
       type: "SELL",
       price: player.price,
     });
-    toast.success(`Sold ${player.name} for £${player.price.toFixed(1)}m.`);
+
+    const saved = await persistCurrentTeam();
+    if (saved) {
+      toast.success(`Sold ${player.name} for €${player.price.toFixed(1)}m.`);
+    } else {
+      toast.error(`Sold ${player.name}, but couldn't save — check your connection and try again.`);
+    }
   };
 
   return (
@@ -103,7 +116,7 @@ export default function TransferMarketPage() {
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Transfer Market</h1>
           <p className="text-sm text-ink-muted">
-            {filtered.length} of {players.length} players · Budget {team ? `£${team.budget.toFixed(1)}m` : "—"}
+            {filtered.length} of {players.length} players · Budget {team ? `€${team.budget.toFixed(1)}m` : "—"}
           </p>
         </div>
 

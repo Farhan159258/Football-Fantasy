@@ -14,7 +14,7 @@ const initialState: MarketState = {
     position: "ALL",
     nationality: "ALL",
     minRating: 0,
-    maxPrice: 200,
+    maxPrice: 220,
     sortBy: "rating-desc",
   },
   searchHistory: [],
