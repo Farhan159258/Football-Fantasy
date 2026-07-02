@@ -35,7 +35,11 @@ function createDefaultTeam(ownerId: string): Team {
 
 export const teamService = {
   /** Real-time subscription to a user's team. Falls back to localStorage + a synthetic single emission. */
-  subscribeToTeam(uid: string, callback: (team: Team) => void): Unsubscribe {
+  subscribeToTeam(
+    uid: string,
+    callback: (team: Team) => void,
+    onError?: (error: Error) => void
+  ): Unsubscribe {
     const db = getFirestoreDb();
 
     if (!db) {
@@ -57,15 +61,27 @@ export const teamService = {
     }
 
     const ref = doc(db, "teams", uid);
-    return onSnapshot(ref, async (snap) => {
-      if (snap.exists()) {
-        callback(snap.data() as Team);
-      } else {
-        const fresh = createDefaultTeam(uid);
-        await setDoc(ref, fresh);
-        callback(fresh);
+    return onSnapshot(
+      ref,
+      async (snap) => {
+        if (snap.exists()) {
+          callback(snap.data() as Team);
+        } else {
+          try {
+            const fresh = createDefaultTeam(uid);
+            await setDoc(ref, fresh);
+            callback(fresh);
+          } catch (err) {
+            onError?.(err instanceof Error ? err : new Error("Failed to create team document."));
+          }
+        }
+      },
+      (err) => {
+        // Most common cause: Firestore security rules haven't been published yet,
+        // so reads are denied by default and this fires instead of the snapshot callback.
+        onError?.(err instanceof Error ? err : new Error("Failed to load team."));
       }
-    });
+    );
   },
 
   async saveTeam(team: Team): Promise<void> {

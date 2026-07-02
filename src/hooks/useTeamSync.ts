@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import { toast } from "sonner";
 import { teamService } from "@/services/teamService";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { teamLoading, teamLoaded, teamSaving, teamSaved, teamError } from "@/features/team/teamSlice";
@@ -18,9 +19,18 @@ export function useTeamSync(uid: string | undefined) {
   useEffect(() => {
     if (!uid) return;
     dispatch(teamLoading());
-    const unsubscribe = teamService.subscribeToTeam(uid, (loadedTeam) => {
-      dispatch(teamLoaded(loadedTeam));
-    });
+    const unsubscribe = teamService.subscribeToTeam(
+      uid,
+      (loadedTeam) => {
+        dispatch(teamLoaded(loadedTeam));
+      },
+      (err) => {
+        dispatch(teamError(err.message));
+        toast.error(
+          "Couldn't load your team. If you just set up Firebase, make sure your Firestore security rules are published (see README)."
+        );
+      }
+    );
     return unsubscribe;
   }, [uid, dispatch]);
 

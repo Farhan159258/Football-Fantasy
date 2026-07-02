@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Shuffle, Download, Share2, Heart } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { PlayerCard } from "@/components/players/PlayerCard";
@@ -57,7 +58,17 @@ export default function ProfilePage() {
     }
   };
 
-  if (!user || !team) return null;
+  if (!user || !team) {
+    return (
+      <AppShell>
+        <div className="mx-auto max-w-4xl space-y-6">
+          <Skeleton className="h-10 w-64" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-40 w-full" />
+        </div>
+      </AppShell>
+    );
+  }
 
   const favoritePlayers = team.favorites
     .map((id) => playerMap.get(id))
